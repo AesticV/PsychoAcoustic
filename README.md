@@ -1,101 +1,177 @@
-# Pebble V2 Psychoacoustic DSP (G1 Edition)
+PAM — Psycho Acoustic Manifold (v2.0)
 
-A lightweight, headless Firefox extension (`Manifest V3`, ~0% idle CPU/RAM) that turns compact desktop speakers into a crisp, wide, 3D-sounding nearfield setup using **psychoacoustics** and the **4-Axis Conservation Laws (2+2 Base-Fiber Bundle)** — without overloading small drivers.
+A lightweight, 100% local, zero-hallucination Firefox Manifest V3 psychoacoustic remastering engine.
 
-Tuned by default for **Sound BlasterX G1 (Direct / Flat DAC) → Creative Pebble V2 (High Gain)**, with drop-in presets below for **laptops, headphones, and earbuds/IEMs**.
+Unlike a synthesizer that builds sound from scratch, PAM takes real recorded or streamed browser audio  (YouTube, live concerts, music, Twitch, web games) as ground truth and unfolds its trapped spatial and dynamic detail using the Canonical 4-Axis Conservation Laws ( Base–Fiber Bundle), Real-Time FEP Surprisal Detection , and Deterministic GLE Micro-Entropy—without overloading compact drivers.
 
-change ACTIVE_PRESET on line 6 to switch between Pebble V2, Laptop, Phone, Headphones, or Earbuds
+Tuned by default for Sound BlasterX G1 (Direct / Flat DAC) + Creative Pebble V2 (High Gain), with 5 live-switchable hardware presets built straight into the toolbar popup.
 
----
+What's New in v2.0 ("Click Once & Chill")
 
-## ✨ What It Does
+Instant Toolbar Popup & Lossless A/B Bypass: Click the PAM icon on any playing media tab to toggle DSP ON / OFF with a click-free unitary equal-power crossfade.
 
-- **Zero-Lag Lazy Hook:** Only activates when a tab actually plays `<audio>` or `<video>` (YouTube, SoundCloud, Twitch, etc.).
-- **Safe-Bass Protection:** Steep 24 dB/oct high-pass wall keeps sustained sub-bass (808s/drones) from bottoming out tiny cones.
-- **Virtual Bass (Missing Fundamental):** Synthesizes warm 2nd & 3rd harmonics so your brain perceives deep bass cleanly without physical cone rattle.
-- **Speaker-Safe 3D Dimension:** Combines Mid/Side widening, nearfield Crosstalk Cancellation (XTC), and GLE-modulated 4-tap air reflections so sound opens up past the physical edges of your speakers.
-- **Anti-Compression Air:** Subtle 4x-oversampled high-frequency exciter restores upper shimmer shaved off by streaming compression.
+Minimal Permissions (activeTab): Only hooks the tab you actively click—no broad "Access your data for all websites" warning, zero external servers, zero analytics, and 100% offline.
 
----
+5 Live Hardware Presets: Switch on the fly between Pebble V2 / 2" Desktop, Laptop Speakers, Phone Speakers, Over-Ear Headphones, and Earbuds / IEMs—no code editing required.
 
-## 🧠 The Theory: 4-Axis Conservation Laws, FEP & Psychoacoustics
+Real-Time FEP Surprisal Meter : Watch the live transient detector snap open for drums, plucks, and vocal consonants, then smoothly rotate into psychoacoustic relaxation during loud sustained choruses.
 
-Small 2-inch speakers physically roll off around 100 Hz, beam highs into a narrow sweet spot, and distort when pushed with brute-force EQ. Instead of fighting physics, this extension pairs **human hearing (psychoacoustics + FEP)** with the **4-Axis Conservation Laws (2+2 Base-Fiber Bundle)** so every filter and spatial stage stays mathematically balanced.
+3 Clean Control Sliders: Fine-tune FEP Relaxation, Spatial Air / Width, and  Micro-Entropy in real time.
 
-### The 4-Axis Conservation Laws (Self-Contained Guide + DSP Mapping)
+Why It Sounds Like Being Inside the Recording
 
-In this framework, a signal lives on a **2+2 Base-Fiber Bundle**: the **Base** holds the audible main signal we hear directly, and the **Fiber** holds the orthogonal/hidden channels (sub-cutoff energy, harmonic updates, and delay micro-entropy) that keep the system conserved.
+Live rock, orchestral, and well-mixed studio tracks already contain rich room reflections, stereo mic separation, and micro-transients. Streaming compression and small desktop speakers flatten that 3D space into a narrow, boxy plane.
 
-1. **Law 1 — Cutoff $D$-Conservation (Locks Axes 1 + 2 + 3)**
-   - **Law:** $R_D + M_D + E_D = L_{\text{tot}}$, with $\frac{d}{dD}(R_D + M_D + E_D) = 0$.
-   - **Plain Meaning:** Shifting a scale/frequency cutoff $D$ never leaks total energy out of the Base ($R_D, M_D$); anything pushed past $D$ is caught by exact subtraction inside Fiber Axis 3 ($E_D$).
-   - **In This DSP:** Our steep `mainHighPassHz` cutoff ($D = 92\text{ Hz}$) strips unplayable sub-bass off the 2-inch cone so it won't distort — instead of throwing that bass away, the parallel **Virtual Bass** fiber catches the sub-$D$ energy and folds it back in as playable 2nd/3rd harmonics (Missing Fundamental).
+PAM does not add heavy fake reverb or hallucinate audio. Instead, it removes physical speaker mud (300 Hz / 900 Hz), cancels cross-ear speaker bleed on desktop setups, protects tiny cones from sub-bass overload, and modulates nearfield air cues organically—allowing your ears and brain to reconstruct the original venue space naturally.
 
-2. **Law 2 — Unitary $\text{RME}_D\text{–SRE}$ Closure (Locks Base $\leftrightarrow$ Fiber Exchange)**
-   - **Law:** $\cos^2(\Delta\theta)[\text{RME}_D] + \sin^2(\Delta\theta)[\text{SRE}] = 1$.
-   - **Plain Meaning:** Every active processing step ($\text{SRE}$) rotates weight cleanly between the conserved base manifold ($\cos^2$) and the orthogonal update ($\sin^2$) without creating runaway gain or destroying norm.
-   - **In This DSP:** Balanced `preGain` headroom, restrained parallel blend weights (`virtualBassMix`, `airExciterMix`, `depthMix`), and the fast soft-knee limiter keep total signal norm bounded so adding harmonics and 3D depth never clips the output.
+The Theory: Canonical 4-Axis Conservation Laws ( Base–Fiber Bundle)
 
-3. **Law 3 — Symplectic Volume Conservation (Locks 2+2 Conjugate Pairing)**
-   - **Law:** $\mathcal{L}_H(\omega) = 0 \iff \det(J_\Phi) = 1$, where $\omega = dq_1 \wedge dp_1 + dq_2 \wedge dp_2$.
-   - **Plain Meaning:** Under phase rotation or evolution, paired conjugate areas stay strictly constant — you can stretch one axis while compressing its partner inversely, but the 4D phase-space volume never collapses into a degenerate $0/0$ puncture.
-   - **In This DSP:** The phase-clean Mid/Side matrix (`0.5*(1+w)` / `0.5*(1-w)`) and balanced EQ cuts/boosts redistribute stereo width and spectral clarity symmetrically without hollowing out center vocals or collapsing phase.
+In PAM, the audio signal lives on a  Base–Fiber Bundle: the Base carries the audible main signal you hear directly, while the Fiber carries the orthogonal channels (sub-cutoff energy, harmonic updates, and delay micro-entropy) that keep the system mathematically balanced.
 
-4. **Law 4 — Augmented Fiber-Receipt Conservation (Locks Axis 4)**
-   - **Law:** $\Psi_T(x_0) = (x_T, \tau)$ and $\Psi_T^{-1}(x_T, \tau) = x_0$, with receipt $\tau = (\ker T,\; \xi_0 + \int_0^t \eta_\perp(s)\,ds)$.
-   - **Halt Split:** A finite receipt $\tau$ that closes within budget is *admissible*; an incomplete or over-compressed receipt remains *unclosed* (not a universal decider).
-   - **Plain Meaning:** Tracking the hidden Fiber Axis 4 — the nullspace ($\ker T$) plus the orthogonal Generalized Langevin Equation (GLE) noise integral — keeps the map honest and stops periodic loop artifacts ("phantom holes") from forming on the Base.
-   - **In This DSP:** Static digital delays create periodic comb-filtering ("phantom holes" in the soundstage). Driving our 4-tap nearfield air delays (`6.7`, `11.3`, `14.9`, `17.9 ms`) with ultra-slow irrational-rate GLE micro-entropy (`gleDriftSec = ±0.18 ms`) breaks periodicity within a tight, finite CPU budget so the 3D space stays open and non-metallic.
+Law 1 — Cutoff -Conservation (Locks Axes 1 + 2 + 3)
 
-### Psychoacoustics & Free Energy Principle (FEP)
-- **FEP Ear-Canal Relaxation:** A `-2.2 dB` notch at `3.15 kHz` relaxes the Fletcher-Munson ear-canal resonance peak, cutting listening fatigue on long sessions.
-- **Auditory Masking Relief:** Cutting the `300 Hz` plastic-box/desk resonance and `900 Hz` midrange hump lets vocals and instruments separate cleanly.
-- **Nearfield Crosstalk Cancellation (XTC):** For desktop speakers only, a tiny `0.24 ms` head-shadow-filtered inverted cross-feed above `280 Hz` cancels a small amount of left-to-right ear bleed, placing panned sounds outside the speakers while keeping bass and vocals locked center.
+Meaning: Shifting a scale/frequency cutoff  never leaks total energy out of Base Axes 1 & 2 (); anything pushed past  is caught by exact subtraction inside Fiber Axis 3 ().
 
----
+In PAM: A steep  high-pass wall at mainHighPassHz ( on Pebble V2) protects small 2-inch cones from bottoming out on sustained sub-bass. Instead of losing that bass, the parallel Virtual Bass fiber catches the sub- energy and folds it back in as playable 2nd and 3rd harmonics (Missing Fundamental).
 
-## 📦 Installation (Firefox 140+)
+Law 2 — Unitary  Closure (Locks Base  Fiber Exchange)
 
-### Option A: Ready-to-Use (Easiest)
-1. Download the signed `.xpi` file from **Releases** (right sidebar).
-2. Drag and drop the `.xpi` straight into any Firefox window and click **Add**.
-3. Toggle on/off anytime in `about:addons` (reload your media tab after toggling).
+Meaning: Every processing step rotates weight cleanly between the conserved base manifold () and the active orthogonal update () with constant energy—eliminating pumping, hollowing, or digital clipping.
 
-### Option B: Test or Remix From Source
-1. Download `manifest.json` and `content.js` into a folder.
-2. Open `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on...** → select `manifest.json`.
-3. To sign your own remix permanently, change `"id"` in `manifest.json`, zip both files at the root, and submit as **Unlisted (On your own)** at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/).
+In PAM: Governs the equal-power  ON/OFF bypass rotation, balanced preGain headroom, restrained parallel blends, and the fast protective soft-knee limiter.
 
----
+Law 3 — Symplectic Volume Conservation (Locks the  Conjugate Pairing)
 
-## 🎛️ Device Presets (Copy Into `CONFIG` in `content.js`)
+Meaning: Under phase rotation or stereo expansion, conjugate pairs  and  stretch and compress inversely while keeping 4D phase-space volume strictly constant—preventing mono phase cancellation ( punctures where vocals or bass vanish).
 
-Different hardware obeys different physics — especially **`xtcAmount`**, which should **always be `0.0` on headphones and earbuds** (since there is no cross-ear speaker bleed to cancel).
+In PAM: Drives the phase-clean Mid/Side matrix (0.5*(1+w) / 0.5*(1-w)) plus hardware-matched spatial physics: Nearfield Crosstalk Cancellation (0.24 ms XTC) on Desktop/Laptop speakers vs. subtle Haas Micro-Delay (0.45 ms) on Headphones/Earbuds.
 
-| Parameter | Pebble V2 / 2" Desktop (Default) | Laptop / Internal Speakers | Over-Ear Headphones | Earbuds / IEMs |
-|---|---|---|---|---|
-| `preGain` | `0.78` | `0.75` | `0.85` | `0.85` |
-| `mainHighPassHz` | `92` | `135` | `30` | `40` |
-| `virtualBassMix` | `0.18` | `0.24` | `0.05` | `0.08` |
-| `airExciterMix` | `0.04` | `0.05` | `0.03` | `0.03` |
-| `stereoWidth` | `1.18` | `1.10` | `1.05` | `1.06` |
-| `xtcAmount` | `0.18` | `0.08` | `0.0` | `0.0` |
-| `depthMix` | `0.08` | `0.06` | `0.05` | `0.06` |
-| `gleDriftSec` | `0.00018` | `0.00018` | `0.00015` | `0.00015` |
+Law 4 — Augmented Fiber-Receipt Conservation (Locks Axis 4)
 
-- **Phone Speakers (Firefox Android):** Use the **Laptop / Internal Speakers** column, but bump `mainHighPassHz` up to `160` and set `xtcAmount: 0.0` so the tiny phone driver never buzzes.
-- **EQ Tip for Headphones / Earbuds:** Keep the `3150 Hz` (`-2.2 dB`) relaxation notch (especially great for IEM ear-canal fatigue), and flatten the `300 Hz` and `900 Hz` cuts to `0.0` unless your headphones sound boxy.
+Halt Split: A finite receipt  that closes within budget is admissible; an incomplete or over-compressed receipt remains unclosed (not a universal decider).
 
----
+Meaning: Tracking the hidden Fiber Axis 4—the nullspace () plus the orthogonal Generalized Langevin Equation (GLE) noise integral—keeps A/B bypass lossless and stops periodic digital artifacts ("phantom holes") from forming on the Base.
 
-## ⚠️ Hardware & Safety Tips
+In PAM: Powered by a deterministic Mulberry32 PRNG (zero Math.random()). Ultra-slow irrational-rate LFOs (0.17–0.41 Hz) gently drift the 4-tap nearfield air delays (6.7, 11.3, 14.9, 17.9 ms) to break metallic comb-filtering, paired with a signal-gated orthogonal  pink-noise air bath that automatically drops to pure 0.0 silence when audio pauses.
 
-- **Gain Staging:** Keep OS / DAC volume around **75–85%** and keep small desktop speaker knobs **below ~8/10** so the internal amp never clips.
-- **Sample Rate:** Set your DAC to **48,000 Hz, 24-bit** (Audio MIDI Setup on macOS / Sound Properties on Windows) to match YouTube's native audio stream.
-- **Speaker Placement:** Angle desktop speakers slightly inward toward your ears in a rough triangle for the sharpest 3D crosstalk-cancellation focus.
+Real-Time FEP Surprisal  & Psychoacoustics
 
----
+Dynamic FEP Surprisal Detector : A lightweight 256-point AnalyserNode polling at  tracks real-time spectral onset flux:
 
-## 📄 License
+High Surprisal ( spikes — drum hits, vocal consonants, plucks): Snaps the 3.15 kHz Fletcher–Munson ear-canal notch open so transients stay razor-crisp.
+
+Low Surprisal ( settles — loud sustained choruses, compressed walls): Smoothly deepens ear-canal relaxation (up to  depending on preset) to eliminate listening fatigue over long sessions.
+
+Anti-Compression Air Exciter: A sub-conscious 4x-oversampled harmonic exciter above 6.5 kHz restores upper shimmer shaved off by streaming codecs without adding harshness.
+
+Low-Spec Friendly: Pure native Web Audio API nodes—runs smoothly on older Firefox builds and  RAM hardware with near-zero idle CPU.
+
+Built-In Hardware Presets
+
+Switch presets directly from the toolbar popup—each preset automatically matches spatial physics and EQ to your hardware:
+
+Preset
+
+HPF Wall ()
+
+Virtual Bass
+
+Spatial Physics
+
+Max FEP Notch ()
+
+Tuning Focus
+
+Pebble V2 / 2" Desktop
+
+92 Hz
+
+18%
+
+0.24 ms XTC 3D + 4-Tap Air
+
+-3.4 dB
+
+De-boxiness (-2.5 dB @ 300 Hz), tame midrange, beaming lift
+
+Laptop Speakers
+
+135 Hz
+
+24%
+
+Gentle 0.20 ms XTC + Air
+
+-3.5 dB
+
+Protect thin drivers, cut chassis honk (450 Hz), add warmth
+
+Phone Speakers
+
+160 Hz
+
+22%
+
+Mono-Safe (XTC OFF)
+
+-3.8 dB
+
+Zero cone buzz, +2.0 dB low-mid body (280 Hz), tame shoutiness
+
+Over-Ear Headphones
+
+30 Hz
+
+5%
+
+0.45 ms Haas Air (XTC OFF)
+
+-3.5 dB
+
+Full sub-bass extension, out-of-head width, fatigue relief
+
+Earbuds / IEMs
+
+40 Hz
+
+8%
+
+0.45 ms Haas Air (XTC OFF)
+
+-3.8 dB
+
+Strong ear-canal relaxation, +2.0 dB warmth tilt (280 Hz)
+
+Installation (Firefox 109+)
+
+Option A: Ready-to-Use (.xpi Release)
+
+Download the signed .xpi file from the Releases section on the right sidebar.
+
+Drag and drop the .xpi straight into any Firefox window and click Add.
+
+Open YouTube, SoundCloud, or any media tab, press Play, and click the PAM toolbar icon!
+
+Option B: Load Directly From Source
+
+Click Code -> Download ZIP on this repository and unzip it (all 4 files—manifest.json, popup.html, popup.js, content.js—sit right at the root).
+
+Open about:debugging#/runtime/this-firefox in Firefox.
+
+Click Load Temporary Add-on... and select manifest.json.
+
+To sign your own remix permanently, change "id" in manifest.json, zip the 4 files directly at the root, and submit as Unlisted (On your own) at addons.mozilla.org/developers.
+
+Hardware & Listening Tips
+
+Desktop XTC Sweet Spot: On Pebble V2 / Desktop Speakers, angle both speakers slightly inward toward your ears in a rough triangle and sit centered for the sharpest 3D outside-the-speakers focus. (Turning your head sideways breaks the 0.24 ms ear-distance timing; if you move around a lot, lower the Spatial Air / Width slider in the popup.)
+
+Headphones & Earbuds: Always select Headphones or Earbuds / IEMs so speaker-only XTC turns off and subtle Haas air turns on.
+
+Gain Staging: Keep OS / DAC volume around 75–85% and small desktop speaker knobs below ~8/10 so the internal amp never clips.
+
+Sample Rate: Set your DAC to 48,000 Hz, 24-bit to match YouTube's native audio stream.
+
+License
 
 MIT License — free to use, tweak, fork, and adapt for any audio setup.
