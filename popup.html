@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pebble V2 Manifold DSP</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #2a313c;
+      --ink: #f0f6fc;
+      --muted: #8b949e;
+      --accent: #38bdf8;
+      --accent-ink: #07131c;
+      --warm: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 310px;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 10px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .toggle-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+    }
+    .pill {
+      width: 40px;
+      height: 22px;
+      border-radius: 999px;
+      background: #2d3542;
+      position: relative;
+      transition: background 0.15s;
+    }
+    .pill::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .toggle-btn[aria-pressed="true"] .pill {
+      background: var(--accent);
+    }
+    .toggle-btn[aria-pressed="true"] .pill::after {
+      transform: translateX(18px);
+      background: var(--accent-ink);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    label.field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    label.field-label span.val {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      color: var(--ink);
+    }
+    select {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f141b;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .slider-group {
+      margin-top: 9px;
+    }
+    .slider-group:first-child {
+      margin-top: 0;
+    }
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .meter-track {
+      height: 6px;
+      background: #090d12;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+      transition: width 0.1s linear;
+    }
+    .status {
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Manifold 4-Law DSP</h1>
+    <span class="badge">v2.0 • FEP</span>
+  </div>
+ 
+  <button id="toggleBtn" class="toggle-btn" type="button" aria-pressed="true">
+    <span id="toggleLabel">DSP ON — Manifold Active</span>
+    <span class="pill" aria-hidden="true"></span>
+  </button>
+ 
+  <div class="card">
+    <label class="field-label" for="presetSelect">
+      <span>Output Hardware Preset</span>
+      <span id="spatialModeTag" class="val">XTC 3D</span>
+    </label>
+    <select id="presetSelect">
+      <option value="pebble_v2">Pebble V2 / 2" Desktop (High Gain)</option>
+      <option value="laptop">Laptop / Internal Speakers</option>
+      <option value="phone">Phone Speakers</option>
+      <option value="headphones">Over-Ear Headphones (Haas Air)</option>
+      <option value="earbuds">Earbuds / IEMs (FEP + Haas)</option>
+    </select>
+  </div>
+ 
+  <div class="card">
+    <div class="slider-group">
+      <label class="field-label" for="fepSlider">
+        <span>FEP Relaxation (3.15 kHz)</span>
+        <span id="fepVal" class="val">100%</span>
+      </label>
+      <input id="fepSlider" type="range" min="0" max="100" value="100">
+    </div>
+ 
+    <div class="slider-group">
+      <label class="field-label" for="spatialSlider">
+        <span>Spatial Air / Width</span>
+        <span id="spatialVal" class="val">100%</span>
+      </label>
+      <input id="spatialSlider" type="range" min="0" max="100" value="100">
+    </div>
+ 
+    <div class="slider-group">
+      <label class="field-label" for="entropySlider">
+        <span>ξ PRNG Micro-Entropy</span>
+        <span id="entropyVal" class="val">40%</span>
+      </label>
+      <input id="entropySlider" type="range" min="0" max="100" value="40">
+    </div>
+  </div>
+ 
+  <div class="card" style="margin-bottom:0;">
+    <div class="meter-row">
+      <span>Live FEP Surprisal S(t)</span>
+      <span id="notchReadout" style="font-family:ui-monospace,monospace;color:var(--ink);">0.0 dB</span>
+    </div>
+    <div class="meter-track">
+      <div id="surprisalBar" class="meter-fill"></div>
+    </div>
+    <div class="status">
+      <span id="hookStatus">Connecting tab...</span>
+      <span id="lawStatus">cos²+sin²=1</span>
+    </div>
+  </div>
+ 
+  <script src="popup.js"></script>
+</body>
+</html>

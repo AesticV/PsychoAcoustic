@@ -1,23 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "Pebble V2 Psychoacoustic DSP (G1 Edition)",
-  "version": "1.0.2",
-  "description": "Headless psychoacoustic audio enhancer tuned for Sound BlasterX G1 to Creative Pebble V2 (High Gain).",
+  "name": "Pebble V2 Manifold DSP (4-Law + FEP)",
+  "version": "2.0.0",
+  "description": "Zero-hallucination psychoacoustic remastering engine using 4-Axis Conservation Laws, real-time FEP Surprisal detection, and deterministic GLE micro-entropy.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Pebble V2 Manifold DSP",
+    "default_popup": "popup.html"
+  },
   "browser_specific_settings": {
     "gecko": {
-      "id": "pebble-v2-dsp@aesticv.local",
-      "strict_min_version": "140.0",
-      "data_collection_permissions": {
-        "required": ["none"]
-      }
+      "id": "pebble-v2-manifold-dsp@aesticv.dev",
+      "strict_min_version": "109.0"
     }
-  },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
-      "all_frames": true,
-      "run_at": "document_idle"
-    }
-  ]
+  }
 }
