@@ -2,7 +2,7 @@ PAM — Psycho Acoustic Manifold (v2.0)
 
 A lightweight, 100% local, zero-hallucination Firefox Manifest V3 psychoacoustic remastering engine.
 
-Unlike a synthesizer that builds sound from scratch, PAM takes real recorded or streamed browser audio  (YouTube, live concerts, music, Twitch, web games) as ground truth and unfolds its trapped spatial and dynamic detail using the Canonical 4-Axis Conservation Laws ( Base–Fiber Bundle), Real-Time FEP Surprisal Detection , and Deterministic GLE Micro-Entropy—without overloading compact drivers.
+Unlike a synthesizer that builds sound from scratch, PAM takes real recorded or streamed browser audio  (YouTube, live concerts, music, Twitch, web games) as ground truth and unfolds its trapped spatial and dynamic detail using the Canonical 4-Axis Conservation Laws ( Base-Fiber Bundle), Real-Time FEP Surprisal Detection , and Deterministic GLE Micro-Entropy—without overloading compact drivers.
 
 Tuned by default for Sound BlasterX G1 (Direct / Flat DAC) + Creative Pebble V2 (High Gain), with 5 live-switchable hardware presets built straight into the toolbar popup.
 
@@ -14,9 +14,9 @@ Minimal Permissions (activeTab): Only hooks the tab you actively click—no broa
 
 5 Live Hardware Presets: Switch on the fly between Pebble V2 / 2" Desktop, Laptop Speakers, Phone Speakers, Over-Ear Headphones, and Earbuds / IEMs—no code editing required.
 
-Real-Time FEP Surprisal Meter : Watch the live transient detector snap open for drums, plucks, and vocal consonants, then smoothly rotate into psychoacoustic relaxation during loud sustained choruses.
+Real-Time FEP Surprisal Meter: Watch the live  transient detector snap open for drums, plucks, and vocal consonants, then smoothly rotate into psychoacoustic relaxation during loud sustained choruses.
 
-3 Clean Control Sliders: Fine-tune FEP Relaxation, Spatial Air / Width, and  Micro-Entropy in real time.
+3 Clean Control Sliders: Fine-tune FEP Relaxation, Spatial Air / Width, and PRNG Micro-Entropy () in real time.
 
 Why It Sounds Like Being Inside the Recording
 
@@ -24,9 +24,9 @@ Live rock, orchestral, and well-mixed studio tracks already contain rich room re
 
 PAM does not add heavy fake reverb or hallucinate audio. Instead, it removes physical speaker mud (300 Hz / 900 Hz), cancels cross-ear speaker bleed on desktop setups, protects tiny cones from sub-bass overload, and modulates nearfield air cues organically—allowing your ears and brain to reconstruct the original venue space naturally.
 
-The Theory: Canonical 4-Axis Conservation Laws ( Base–Fiber Bundle)
+The Theory: Canonical 4-Axis Conservation Laws ( Base-Fiber Bundle)
 
-In PAM, the audio signal lives on a  Base–Fiber Bundle: the Base carries the audible main signal you hear directly, while the Fiber carries the orthogonal channels (sub-cutoff energy, harmonic updates, and delay micro-entropy) that keep the system mathematically balanced.
+In PAM, the audio signal lives on a  Base-Fiber Bundle: the Base carries the audible main signal you hear directly, while the Fiber carries the orthogonal channels (sub-cutoff energy, harmonic updates, and delay micro-entropy) that keep the system mathematically balanced.
 
 Law 1 — Cutoff -Conservation (Locks Axes 1 + 2 + 3)
 
@@ -56,11 +56,11 @@ In PAM: Powered by a deterministic Mulberry32 PRNG (zero Math.random()). Ultra-s
 
 Real-Time FEP Surprisal  & Psychoacoustics
 
-Dynamic FEP Surprisal Detector : A lightweight 256-point AnalyserNode polling at  tracks real-time spectral onset flux:
+Dynamic FEP Surprisal Detector: A lightweight 256-point AnalyserNode polling at  tracks real-time spectral onset flux :
 
-High Surprisal ( spikes — drum hits, vocal consonants, plucks): Snaps the 3.15 kHz Fletcher–Munson ear-canal notch open so transients stay razor-crisp.
+High Surprisal (spikes on drum hits, vocal consonants, plucks): Snaps the 3.15 kHz Fletcher-Munson ear-canal notch open so transients stay razor-crisp.
 
-Low Surprisal ( settles — loud sustained choruses, compressed walls): Smoothly deepens ear-canal relaxation (up to  depending on preset) to eliminate listening fatigue over long sessions.
+Low Surprisal (sustained choruses, compressed walls): Smoothly deepens ear-canal relaxation (up to  depending on preset) to eliminate listening fatigue over long sessions.
 
 Anti-Compression Air Exciter: A sub-conscious 4x-oversampled harmonic exciter above 6.5 kHz restores upper shimmer shaved off by streaming codecs without adding harshness.
 
@@ -72,13 +72,13 @@ Switch presets directly from the toolbar popup—each preset automatically match
 
 Preset
 
-HPF Wall ()
+HPF Wall
 
 Virtual Bass
 
 Spatial Physics
 
-Max FEP Notch ()
+Max FEP Notch (3.15 kHz)
 
 Tuning Focus
 
