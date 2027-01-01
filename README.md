@@ -70,77 +70,45 @@ Built-In Hardware Presets
 
 Switch presets directly from the toolbar popup—each preset automatically matches spatial physics and EQ to your hardware:
 
-Preset
+Pebble V2 / 2" Desktop (Default)
 
-HPF Wall
+HPF Wall: 92 Hz | Virtual Bass: 18% | Max FEP Notch (3.15 kHz): -3.4 dB
 
-Virtual Bass
+Spatial Physics: 0.24 ms XTC 3D + 4-Tap Air
 
-Spatial Physics
-
-Max FEP Notch (3.15 kHz)
-
-Tuning Focus
-
-Pebble V2 / 2" Desktop
-
-92 Hz
-
-18%
-
-0.24 ms XTC 3D + 4-Tap Air
-
--3.4 dB
-
-De-boxiness (-2.5 dB @ 300 Hz), tame midrange, beaming lift
+Tuning Focus: De-boxiness (-2.5 dB at 300 Hz), tame midrange hump, and 2-inch driver beaming lift.
 
 Laptop Speakers
 
-135 Hz
+HPF Wall: 135 Hz | Virtual Bass: 24% | Max FEP Notch (3.15 kHz): -3.5 dB
 
-24%
+Spatial Physics: Gentle 0.20 ms XTC + 4-Tap Air
 
-Gentle 0.20 ms XTC + Air
-
--3.5 dB
-
-Protect thin drivers, cut chassis honk (450 Hz), add warmth
+Tuning Focus: Protects thin internal drivers, cuts chassis honk (450 Hz), and adds upper-bass warmth.
 
 Phone Speakers
 
-160 Hz
+HPF Wall: 160 Hz | Virtual Bass: 22% | Max FEP Notch (3.15 kHz): -3.8 dB
 
-22%
+Spatial Physics: Mono-Safe (XTC OFF)
 
-Mono-Safe (XTC OFF)
-
--3.8 dB
-
-Zero cone buzz, +2.0 dB low-mid body (280 Hz), tame shoutiness
+Tuning Focus: Zero cone buzz, +2.0 dB low-mid body (280 Hz), and tames tiny-driver shoutiness.
 
 Over-Ear Headphones
 
-30 Hz
+HPF Wall: 30 Hz | Virtual Bass: 5% | Max FEP Notch (3.15 kHz): -3.5 dB
 
-5%
+Spatial Physics: 0.45 ms Haas Air (XTC OFF)
 
-0.45 ms Haas Air (XTC OFF)
-
--3.5 dB
-
-Full sub-bass extension, out-of-head width, fatigue relief
+Tuning Focus: Full sub-bass extension, natural out-of-head width, and long-session fatigue relief.
 
 Earbuds / IEMs
 
-40 Hz
+HPF Wall: 40 Hz | Virtual Bass: 8% | Max FEP Notch (3.15 kHz): -3.8 dB
 
-8%
+Spatial Physics: 0.45 ms Haas Air (XTC OFF)
 
-0.45 ms Haas Air (XTC OFF)
-
--3.8 dB
-
-Strong ear-canal relaxation, +2.0 dB warmth tilt (280 Hz)
+Tuning Focus: Strong ear-canal relaxation and +2.0 dB warmth tilt (280 Hz) for budget earbuds.
 
 Installation (Firefox 109+)
 
